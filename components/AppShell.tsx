@@ -5,6 +5,7 @@ import { useState, useCallback, useRef, useEffect, useLayoutEffect, useMemo, use
 import { flushSync } from "react-dom";
 import dynamic from "next/dynamic";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useFleetTerminalTabsKey } from "@/hooks/useFleet";
 import { useGlobalKeyboardShortcuts } from "@/hooks/useKeyboardShortcuts";
 import { OpenSessionContext } from "./open-session-context";
 import { SessionSidebar, type SelectSessionOptions, type SessionSidebarControl } from "./SessionSidebar";
@@ -141,6 +142,7 @@ const subscribeNowhere = () => () => {};
 const subscribeToNothing = () => () => {};
 
 export function AppShell() {
+  const terminalTabsKey = useFleetTerminalTabsKey(TERMINAL_TABS_KEY);
   const router = useRouter();
   const searchParams = useSearchParams();
   const [initialNavigation, setInitialNavigation] = useState(() => getInitialNavigation(searchParams));
@@ -774,7 +776,7 @@ export function AppShell() {
   // to what a panel of the default width leaves, and saved so.
   useLayoutEffect(() => {
     try {
-      const saved = restoreTerminalTabs(window.sessionStorage.getItem(TERMINAL_TABS_KEY));
+      const saved = restoreTerminalTabs(window.sessionStorage.getItem(terminalTabsKey));
       setTerminalTabs(saved.tabs);
       if (saved.activeId) {
         setActiveFileTabId(saved.activeId);
@@ -782,18 +784,18 @@ export function AppShell() {
       }
     } catch { /* storage is optional */ }
     setTerminalsRestored(true);
-  }, []);
+  }, [terminalTabsKey]);
 
   useEffect(() => {
     if (!terminalsRestored) return;
     try {
-      window.sessionStorage.setItem(TERMINAL_TABS_KEY, JSON.stringify({
+      window.sessionStorage.setItem(terminalTabsKey, JSON.stringify({
         tabs: terminalTabs.map(({ id, cwd, n }) => ({ id, cwd, n })),
         activeId: activeFileTabId,
         open: rightPanelOpen,
       }));
     } catch { /* storage is optional */ }
-  }, [terminalTabs, activeFileTabId, rightPanelOpen, terminalsRestored]);
+  }, [terminalTabs, activeFileTabId, rightPanelOpen, terminalsRestored, terminalTabsKey]);
 
   const rememberSideTabs = useCallback((key: string) => {
     try {
