@@ -173,3 +173,5 @@ See [AGENTS.md](./AGENTS.md) for the development notes and the topic notes in `d
 ## License
 
 [MIT](./LICENSE)
+
+Fleet-specific build and deployment: [Fleet](fleet/README.md).
