@@ -1,13 +1,9 @@
 import { getLocalePlugin } from "@/lib/i18n/registry";
-import type { NotificationKind } from "@/lib/notification-preferences";
 import { pageStreamLabel, registerPageStream } from "@/lib/page-stream-registry";
-import { subscribePush, type PushFeedItem, type PushPayload } from "@/lib/push-feed";
+import { subscribePush, type PushFeedItem, type PushStreamEvent } from "@/lib/push-feed";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
-
-/** The first event has only `at`: where the page goes on from when nothing came before the stream dropped. */
-export type PushStreamEvent = { at: number } | ({ at: number; kind: NotificationKind } & PushPayload);
 
 const HEARTBEAT_MS = 30_000;
 

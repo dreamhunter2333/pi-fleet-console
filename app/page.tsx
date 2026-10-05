@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { AppShell } from "@/components/AppShell";
+import { AppShell } from "@/fleet/AppShell";
 import { I18nProvider } from "@/hooks/useI18n";
 import { EARLY_READS_SCRIPT } from "@/lib/early-reads-script";
 

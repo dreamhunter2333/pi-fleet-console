@@ -68,6 +68,7 @@ export class SseBlockReader {
  * after a connection of their own: nothing is retried here.
  */
 export class StreamHubConnection {
+  private readonly endpoint: string;
   private readonly channels = new Map<number, (message: StreamHubMessage) => void>();
   private connection: { id: string; abort: AbortController; open: boolean } | null = null;
   private changes: Required<StreamHubChanges> = { open: [], close: [] };
@@ -79,6 +80,10 @@ export class StreamHubConnection {
   private checkedAt = 0;
   private check: ReturnType<typeof setInterval> | null = null;
   private idle: ReturnType<typeof setTimeout> | null = null;
+
+  constructor(endpoint = "/api/streams") {
+    this.endpoint = endpoint;
+  }
 
   /** Opens a stream; the returned function closes it, and no message comes after. */
   open(url: string, take: (message: StreamHubMessage) => void): () => void {
@@ -130,7 +135,7 @@ export class StreamHubConnection {
   }
 
   private request(method: "POST" | "PATCH", id: string, changes: StreamHubChanges, signal: AbortSignal): Promise<Response> {
-    return fetch(`/api/streams?id=${id}`, {
+    return fetch(`${this.endpoint}?id=${id}`, {
       method,
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(changes),

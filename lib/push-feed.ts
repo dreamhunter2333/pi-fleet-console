@@ -10,6 +10,9 @@ import type { NotificationKind } from "./notification-preferences";
 /** What a notification shows; `renotify: false` when its tag names one event (docs/agents/client-platform.md). */
 export type PushPayload = { title: string; body: string; url: string; tag: string; renotify?: false };
 
+/** The first event has only `at`, the point to resume from when no notifications were missed. */
+export type PushStreamEvent = { at: number } | ({ at: number; kind: NotificationKind } & PushPayload);
+
 /** `at` orders notifications, across a restart of the server too: a page that reconnects gets those after its last. */
 export interface PushFeedItem {
   at: number;

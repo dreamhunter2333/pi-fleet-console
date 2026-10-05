@@ -1,3 +1,10 @@
+const FLEET_THEME_OPTIONS = [
+  { id: "github-light", name: "GitHub Light", scheme: "light" },
+  { id: "github-dark", name: "GitHub Dark", scheme: "dark" },
+  { id: "one-half-light", name: "One Half Light", scheme: "light" },
+  { id: "one-half-dark", name: "One Half Dark", scheme: "dark" },
+] as const;
+
 // Settings shows these as swatches: System, the light row, the dark row, then a row of three:
 // the high-contrast pair and Zenburn.
 // The rows line up by hue: each light theme sits above its dark counterpart; Rose and Slate have none.
@@ -16,6 +23,7 @@ export const THEME_OPTIONS = [
   { id: "contrast-light", label: "settings.themeContrastLight", scheme: "light" },
   { id: "contrast-dark", label: "settings.themeContrastDark", scheme: "dark" },
   { id: "zenburn", label: "settings.themeZenburn", scheme: "dark" },
+  ...(process.env.NEXT_PUBLIC_PI_FLEET === "1" ? FLEET_THEME_OPTIONS : []),
 ] as const;
 
 export type ThemePreference = (typeof THEME_OPTIONS)[number]["id"];

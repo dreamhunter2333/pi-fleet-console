@@ -1,4 +1,4 @@
-import type { PushStreamEvent } from "@/app/api/push/events/route";
+import type { PushStreamEvent } from "./push-feed";
 import { pageId, trackEventSource } from "./page-debug";
 import { eventStreamsAreShared, openEventStream, type EventStream } from "./shared-event-source";
 

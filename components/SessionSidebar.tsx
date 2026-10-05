@@ -131,6 +131,7 @@ import { useSessionUiState } from "@/hooks/useSessionUiState";
 import { archiveViewState, filesFoldState, useSidebarMotion } from "@/hooks/useSidebarMotion";
 import { DirectoryPicker } from "./DirectoryPicker";
 import { FileExplorer, type FileExplorerHandle, type FileExplorerToast } from "./FileExplorer";
+import { MachineSelector } from "./MachineSelector";
 import { PiWebTitle } from "./PiWebTitle";
 import { ProjectWorktreePicker, type ProjectWorktreePickerHandle, type WorktreeRemoval } from "./ProjectWorktreePicker";
 import { SessionSearch } from "./SessionSearch";
@@ -2845,6 +2846,7 @@ function SessionSidebarView({ selectedSessionId, onSelectSession, onSelectSideCh
           onSelect={(path) => void copyToFolder(copyPicker.source, path)}
         />
       )}
+      <MachineSelector />
       {/* One toolbar row, in the cells of the chat's top bar beside it (its
           line continues that bar's): Sessions | Files, then New and the
           search of the tab in view, then Sort by date, always there. Only the two tabs are the tablist. With the files

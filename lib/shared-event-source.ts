@@ -1,3 +1,4 @@
+import { getFleetMachineId } from "./fleet-client";
 import { PAGE_ALIVE_MS, PAGE_TAKEN_CHARS } from "./stream-hub-wire";
 import type { StreamHubPageMessage, StreamHubWorkerMessage } from "./stream-hub-worker";
 
@@ -138,7 +139,7 @@ class SharedStreams {
     }
     this.sources.set(stream, source);
     if (!this.port) this.connect();
-    this.say({ open: stream, url });
+    this.say({ open: stream, url, fleetMachineId: getFleetMachineId() });
     return source;
   }
 

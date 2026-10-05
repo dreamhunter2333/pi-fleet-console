@@ -7,7 +7,7 @@ import { PAGE_ALIVE_MS, PAGE_BACKLOG_LIMIT_CHARS } from "./stream-hub-wire";
  */
 
 export type StreamHubPageMessage =
-  | { open: number; url: string }
+  | { open: number; url: string; fleetMachineId?: string | null }
   | { close: number }
   /** So much of what the streams said has been read. */
   | { taken: number }
@@ -23,6 +23,16 @@ export type StreamHubWorkerMessage =
 const PAGE_SILENCE_MS = 210_000;
 
 const hub = new StreamHubConnection();
+const fleetHubs = new Map<string, StreamHubConnection>();
+
+function hubForMachine(machineId?: string | null): StreamHubConnection {
+  if (!machineId) return hub;
+  const existing = fleetHubs.get(machineId);
+  if (existing) return existing;
+  const connection = new StreamHubConnection(`/api/fleet/events/${encodeURIComponent(machineId)}/streams`);
+  fleetHubs.set(machineId, connection);
+  return connection;
+}
 
 function serve(port: MessagePort): void {
   const streams = new Map<number, () => void>();
@@ -55,7 +65,7 @@ function serve(port: MessagePort): void {
     } else if ("url" in data) {
       sweep ??= setInterval(checkPage, PAGE_ALIVE_MS);
       const stream = data.open;
-      streams.set(stream, hub.open(data.url, (message) => {
+      streams.set(stream, hubForMachine(data.fleetMachineId).open(data.url, (message) => {
         if (message.kind === "close") streams.delete(stream);
         say({ stream, ...message });
         if (message.kind !== "message") return;
