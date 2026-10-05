@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { after, test } from "node:test";
@@ -21,6 +21,7 @@ function nodeModules(name, serverChunk) {
   const app = join(mods, "@agegr/pi-web");
   mkdirSync(app, { recursive: true });
   copyFileSync(join(repo, "next.config.ts"), join(app, "next.config.ts"));
+  touch(join(app, "bin/fleet-config.mjs"), readFileSync(join(repo, "bin/fleet-config.mjs")));
   copyFileSync(join(repo, "package.json"), join(app, "package.json"));
   touch(join(app, ".next/server/app/page.js"), serverChunk);
   for (const file of [
@@ -45,6 +46,7 @@ test("the repository's next.config.ts becomes a working next.config.mjs", async 
   const dir = join(root, "config");
   mkdirSync(dir);
   copyFileSync(join(repo, "next.config.ts"), join(dir, "next.config.ts"));
+  touch(join(dir, "bin/fleet-config.mjs"), readFileSync(join(repo, "bin/fleet-config.mjs")));
   copyFileSync(join(repo, "package.json"), join(dir, "package.json"));
 
   const config = await writeNextConfigMjs(dir);
