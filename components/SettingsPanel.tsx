@@ -291,6 +291,7 @@ function GeneralSettings({ sessionId, onSessionReloaded, quoteSelectionEnabled, 
         <div role="radiogroup" aria-label={t("settings.appearance")} className="settings-theme-options">
           {THEME_OPTIONS.map((option) => {
             const selected = preference === option.id;
+            const label = "name" in option ? option.name : t(option.label);
             return (
               <label
                 key={option.id}
@@ -312,16 +313,16 @@ function GeneralSettings({ sessionId, onSessionReloaded, quoteSelectionEnabled, 
                   <span className="settings-theme-swatch settings-theme-system" aria-hidden="true">
                     <span data-theme="light" className="settings-theme-chip" />
                     <span data-theme="dark" className="settings-theme-chip" />
-                    <span className="settings-theme-system-name">{t(option.label)}</span>
+                    <span className="settings-theme-system-name">{label}</span>
                   </span>
                 ) : (
                   <span className="settings-theme-swatch" aria-hidden="true">
                     <span data-theme={option.id} className="settings-theme-fill">
-                      <span className="settings-theme-name">{t(option.label)}</span>
+                      <span className="settings-theme-name">{label}</span>
                     </span>
                   </span>
                 )}
-                <span className="sr-only">{t(option.label)}</span>
+                <span className="sr-only">{label}</span>
               </label>
             );
           })}

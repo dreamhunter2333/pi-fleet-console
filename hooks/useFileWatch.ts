@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { fleetResourceUrl } from "@/lib/fleet-client";
 import { encodeFilePathForApi } from "@/lib/file-paths";
 import { FILE_WATCH_HEARTBEAT_MS, fileVersion, fileVersionChanged } from "@/lib/file-version";
 import { pageId, trackEventSource } from "@/lib/page-debug";
@@ -21,7 +22,7 @@ export function getFileApiUrl(
   for (const [key, value] of Object.entries(params)) {
     if (value !== undefined) searchParams.set(key, String(value));
   }
-  return `/api/files/${encoded}?${searchParams.toString()}`;
+  return fleetResourceUrl(`/api/files/${encoded}?${searchParams.toString()}`);
 }
 
 /**
